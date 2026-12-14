@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - 'temp_ig_*'
+      - 'TOAI_SYSTEM_ARCHITECTURE.md'
   workflow_dispatch:
 
 # 実行中のデプロイは中断せず、後続の重複キューのみ整理する
@@ -22,6 +25,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Exclude temporary and non-site files
+        run: rm -f temp_ig_* TOAI_SYSTEM_ARCHITECTURE.md
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
